@@ -25,6 +25,13 @@
             theme = urlTheme;
             localStorage.setItem('edtech_theme', theme);
             localStorage.setItem('theme', theme);
+            params.delete('theme');
+            var cleanSearch = params.toString();
+            var cleanUrl =
+              window.location.pathname +
+              (cleanSearch ? '?' + cleanSearch : '') +
+              window.location.hash;
+            window.history.replaceState(null, '', cleanUrl);
           } else {
             theme =
               localStorage.getItem('edtech_theme') ||
@@ -32,10 +39,12 @@
               localStorage.getItem('edtech-theme') ||
               'light';
           }
+          var root = document.documentElement;
+          root.setAttribute('data-theme', theme);
           if (theme === 'dark') {
-            document.documentElement.classList.add('dark');
+            root.classList.add('dark');
           } else {
-            document.documentElement.classList.remove('dark');
+            root.classList.remove('dark');
           }
         } catch (e) {}
       })();

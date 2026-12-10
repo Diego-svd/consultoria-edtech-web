@@ -4,6 +4,17 @@ const PRIMARY_KEY = 'edtech_theme';
 const COMPAT_KEY = 'theme';
 const LEGACY_KEY = 'edtech-theme';
 
+function applyThemeToDom(theme) {
+  const root = document.documentElement;
+  root.setAttribute('data-theme', theme);
+  root.classList.toggle('dark', theme === 'dark');
+
+  if (document.body) {
+    document.body.setAttribute('data-theme', theme);
+    document.body.classList.toggle('dark', theme === 'dark');
+  }
+}
+
 function readSyncedTheme() {
   if (typeof window === 'undefined') return 'light';
 
@@ -13,6 +24,13 @@ function readSyncedTheme() {
     if (urlTheme === 'light' || urlTheme === 'dark') {
       localStorage.setItem(PRIMARY_KEY, urlTheme);
       localStorage.setItem(COMPAT_KEY, urlTheme);
+      params.delete('theme');
+      const cleanSearch = params.toString();
+      const cleanUrl =
+        window.location.pathname +
+        (cleanSearch ? `?${cleanSearch}` : '') +
+        window.location.hash;
+      window.history.replaceState(null, '', cleanUrl);
       return urlTheme;
     }
 
@@ -44,17 +62,13 @@ export function useTheme() {
   const [theme, setTheme] = useState(readSyncedTheme);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
+    applyThemeToDom(theme);
     persistTheme(theme);
   }, [theme]);
 
   const syncFromEnvironment = useCallback(() => {
     const synced = readSyncedTheme();
+    applyThemeToDom(synced);
     setTheme((prev) => (prev === synced ? prev : synced));
   }, []);
 
