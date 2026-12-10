@@ -1,16 +1,47 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
-const STORAGE_KEY = 'edtech-theme';
+const PRIMARY_KEY = 'edtech_theme';
+const COMPAT_KEY = 'theme';
+const LEGACY_KEY = 'edtech-theme';
 
-export function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === 'undefined') return 'light';
-    const stored = localStorage.getItem(STORAGE_KEY);
+function readSyncedTheme() {
+  if (typeof window === 'undefined') return 'light';
+
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const urlTheme = params.get('theme');
+    if (urlTheme === 'light' || urlTheme === 'dark') {
+      localStorage.setItem(PRIMARY_KEY, urlTheme);
+      localStorage.setItem(COMPAT_KEY, urlTheme);
+      return urlTheme;
+    }
+
+    const stored =
+      localStorage.getItem(PRIMARY_KEY) ||
+      localStorage.getItem(COMPAT_KEY) ||
+      localStorage.getItem(LEGACY_KEY);
+
     if (stored === 'light' || stored === 'dark') {
       return stored;
     }
-    return 'light';
-  });
+  } catch {
+    // Ignore storage access errors
+  }
+
+  return 'light';
+}
+
+function persistTheme(nextTheme) {
+  try {
+    localStorage.setItem(PRIMARY_KEY, nextTheme);
+    localStorage.setItem(COMPAT_KEY, nextTheme);
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
+export function useTheme() {
+  const [theme, setTheme] = useState(readSyncedTheme);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -19,12 +50,33 @@ export function useTheme() {
     } else {
       root.classList.remove('dark');
     }
+    persistTheme(theme);
   }, [theme]);
+
+  const syncFromEnvironment = useCallback(() => {
+    const synced = readSyncedTheme();
+    setTheme((prev) => (prev === synced ? prev : synced));
+  }, []);
+
+  useEffect(() => {
+    const handleStorage = (e) => {
+      if (!e.key || e.key === PRIMARY_KEY || e.key === COMPAT_KEY) {
+        syncFromEnvironment();
+      }
+    };
+
+    window.addEventListener('pageshow', syncFromEnvironment);
+    window.addEventListener('storage', handleStorage);
+    return () => {
+      window.removeEventListener('pageshow', syncFromEnvironment);
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, [syncFromEnvironment]);
 
   const toggleTheme = () => {
     setTheme((prev) => {
       const next = prev === 'dark' ? 'light' : 'dark';
-      localStorage.setItem(STORAGE_KEY, next);
+      persistTheme(next);
       return next;
     });
   };

@@ -73,7 +73,7 @@ export function App() {
               onOpenPrivacy={() => setLegalModalType('privacidad')}
             />
           </main>
-          <Footer onOpenLegal={(type) => setLegalModalType(type)} />
+          <Footer theme={theme} onOpenLegal={(type) => setLegalModalType(type)} />
 
           <ServiceDetailModal
             service={selectedService}

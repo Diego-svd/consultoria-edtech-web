@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, Sun, Moon, LogIn } from 'lucide-react';
-import { siteConfig } from '../config/siteConfig';
+import { getLoginUrlWithTheme, siteConfig } from '../config/siteConfig';
 
 const NAV_LINKS = [
   { label: 'Inicio', href: '#inicio' },
@@ -17,7 +17,7 @@ export default function Navbar({ theme, toggleTheme, isPastIntro }) {
   const logoSrc = theme === 'dark' ? '/images/logo-oscuro.jpg' : '/images/logo-claro.jpg';
 
   const handleLoginRedirect = () => {
-    window.location.href = siteConfig.appLoginUrl;
+    window.location.href = getLoginUrlWithTheme(theme);
   };
 
   return (

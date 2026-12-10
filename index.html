@@ -18,8 +18,21 @@
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem('edtech-theme');
-          if (stored === 'dark') {
+          var params = new URLSearchParams(window.location.search);
+          var urlTheme = params.get('theme');
+          var theme = null;
+          if (urlTheme === 'dark' || urlTheme === 'light') {
+            theme = urlTheme;
+            localStorage.setItem('edtech_theme', theme);
+            localStorage.setItem('theme', theme);
+          } else {
+            theme =
+              localStorage.getItem('edtech_theme') ||
+              localStorage.getItem('theme') ||
+              localStorage.getItem('edtech-theme') ||
+              'light';
+          }
+          if (theme === 'dark') {
             document.documentElement.classList.add('dark');
           } else {
             document.documentElement.classList.remove('dark');

@@ -27,3 +27,14 @@ export const siteConfig: SiteConfig = {
     import.meta.env.VITE_APP_LOGIN_URL || 'https://TU-APLICATIVO.onrender.com/login',
   copyright: 'Consultoría Education Technology S.A.S. © 2026',
 };
+
+export function getLoginUrlWithTheme(theme: 'light' | 'dark'): string {
+  try {
+    const url = new URL(siteConfig.appLoginUrl, window.location.origin);
+    url.searchParams.set('theme', theme);
+    return url.toString();
+  } catch {
+    const separator = siteConfig.appLoginUrl.includes('?') ? '&' : '?';
+    return `${siteConfig.appLoginUrl}${separator}theme=${theme}`;
+  }
+}
