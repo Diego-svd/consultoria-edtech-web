@@ -140,7 +140,7 @@ export default function LegalModal({ type, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-2 text-xs font-semibold text-[#0F172A] transition-colors hover:bg-slate-100 dark:border-transparent dark:bg-[#2563EB] dark:text-white dark:hover:bg-blue-700"
+            className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-2 text-xs font-semibold text-[#0F172A] transition-all duration-200 hover:bg-slate-100 dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-white dark:hover:-translate-y-0.5 dark:hover:border-[#38bdf8]/40 dark:hover:bg-[#0ea5e9]/[0.08]"
           >
             Entendido
           </button>

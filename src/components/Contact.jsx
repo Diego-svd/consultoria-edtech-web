@@ -84,10 +84,13 @@ export default function Contact({ preselectedService, onOpenPrivacy }) {
 
     if (accessKey) {
       setSubmitting(true);
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 3000);
       try {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          signal: controller.signal,
           body: JSON.stringify({
             access_key: accessKey,
             subject: `Nueva consulta EdTech - ${form.institucion}${form.servicio ? ` (${form.servicio})` : ''}`,
@@ -104,6 +107,7 @@ export default function Contact({ preselectedService, onOpenPrivacy }) {
       } catch {
         setDeliveryMode('fallback');
       } finally {
+        window.clearTimeout(timeoutId);
         setSubmitting(false);
         setSubmitted(true);
       }
@@ -136,7 +140,7 @@ export default function Contact({ preselectedService, onOpenPrivacy }) {
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center mb-6">
-          <span className="inline-block rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0F172A] dark:border-neutral-800 dark:bg-[#0A0A0A] dark:text-[#06B6D4]">
+          <span className="inline-block rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0F172A] dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-[#E4E4E7]">
             Contacto
           </span>
           <h2 className="mt-2 text-[clamp(1.55rem,2.6vw,2.2rem)] font-extrabold tracking-tight text-[#0F172A] dark:text-white">
@@ -475,7 +479,7 @@ export default function Contact({ preselectedService, onOpenPrivacy }) {
                   <button
                     type="submit"
                     disabled={!acceptedPolicy || submitting}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-6 py-2.5 text-sm font-semibold text-[#0F172A] shadow-xs transition-all hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-transparent dark:bg-[#2563EB] dark:text-white dark:hover:bg-blue-700"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-6 py-2.5 text-sm font-semibold text-[#0F172A] shadow-xs transition-all duration-200 hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-white dark:hover:-translate-y-0.5 dark:hover:border-[#38bdf8]/40 dark:hover:bg-[#0ea5e9]/[0.08] dark:hover:text-white"
                   >
                     {submitting ? (
                       <Loader2 className="h-4 w-4 animate-spin" />

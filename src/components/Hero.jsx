@@ -57,27 +57,28 @@ export default function Hero() {
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Copy & CTAs */}
           <div className="lg:col-span-6 space-y-5">
-            <span className="inline-block rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0F172A] dark:border-neutral-800 dark:bg-[#0A0A0A] dark:text-[#06B6D4]">
+            <span className="inline-block rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0F172A] dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-[#E4E4E7]">
               EdTech Solutions Colombia
             </span>
 
             <h1 className="text-[clamp(1.75rem,3.1vw,2.85rem)] font-extrabold tracking-tight text-[#0F172A] leading-[1.13] dark:text-white">
               Infraestructura digital e inteligencia aplicada para la{' '}
-              <span className="text-[#2563EB] dark:text-[#06B6D4]">
+              <span className="text-[#2563EB] dark:text-white">
                 educación del futuro
               </span>
             </h1>
 
-            <p className="max-w-xl text-[clamp(0.95rem,1.15vw,1.06rem)] leading-relaxed text-slate-600 dark:text-neutral-300">
+            <p className="max-w-xl text-[clamp(0.95rem,1.15vw,1.06rem)] leading-relaxed text-slate-600 dark:text-[#E4E4E7]">
               Acompañamos a instituciones educativas, universidades y entidades públicas en
               Colombia en la modernización de su gestión académica, desarrollo de software
               a medida y apropiación tecnológica.
             </p>
 
+            {/* Light Mode intact; Dark Mode uses minimalist #0D0E12 + #1E2028 with subtle hover */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center pt-1">
               <a
                 href="#contacto"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-6 py-3 text-sm font-semibold text-[#0F172A] shadow-xs transition-all hover:border-slate-300 hover:bg-white hover:shadow-sm dark:border-transparent dark:bg-[#2563EB] dark:text-white dark:hover:bg-blue-700"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-6 py-3 text-sm font-semibold text-[#0F172A] shadow-xs transition-all duration-200 hover:border-slate-300 hover:bg-white hover:shadow-sm dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-white dark:hover:-translate-y-0.5 dark:hover:border-[#38bdf8]/40 dark:hover:bg-[#0ea5e9]/[0.08] dark:hover:text-white"
               >
                 <span>Solicitar Propuesta</span>
                 <ArrowRight className="h-4 w-4" />
@@ -85,14 +86,14 @@ export default function Hero() {
 
               <a
                 href="#servicios"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-6 py-3 text-sm font-semibold text-[#0F172A] transition-all hover:bg-[#F8FAFC] dark:border-neutral-800 dark:bg-[#0A0A0A] dark:text-neutral-200 dark:hover:bg-neutral-900"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-6 py-3 text-sm font-semibold text-[#0F172A] transition-all duration-200 hover:bg-[#F8FAFC] dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-white dark:hover:-translate-y-0.5 dark:hover:border-[#38bdf8]/40 dark:hover:bg-[#0ea5e9]/[0.08] dark:hover:text-white"
               >
                 <span>Explorar Soluciones</span>
               </a>
             </div>
 
             {/* Technical Trust Indicators */}
-            <div className="grid grid-cols-3 gap-4 border-t border-[#E2E8F0] pt-5 dark:border-neutral-800">
+            <div className="grid grid-cols-3 gap-4 border-t border-[#E2E8F0] pt-5 dark:border-[#1E2028]">
               <div>
                 <p className="text-base sm:text-lg font-bold text-[#0F172A] dark:text-white">
                   100%
@@ -102,7 +103,7 @@ export default function Hero() {
                 </p>
               </div>
               <div>
-                <p className="text-base sm:text-lg font-bold text-[#0F172A] dark:text-[#06B6D4]">
+                <p className="text-base sm:text-lg font-bold text-[#0F172A] dark:text-white">
                   Seguridad Integral
                 </p>
                 <p className="text-xs text-slate-500 dark:text-neutral-400">
@@ -122,11 +123,11 @@ export default function Hero() {
 
           {/* Right Column: Educational Analytics Dashboard */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 shadow-sm sm:p-6 dark:border-neutral-800 dark:bg-[#0A0A0A]">
+            <div className="relative rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 shadow-sm sm:p-6 dark:border-[#1E2028] dark:bg-[#0A0A0A]">
               {/* Top Window Bar */}
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3.5 dark:border-neutral-800">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3.5 dark:border-[#1E2028]">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A] dark:border-neutral-800 dark:bg-neutral-900 dark:text-[#06B6D4]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A] dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-white">
                     <BarChart3 className="h-4 w-4" />
                   </div>
                   <div>
@@ -140,14 +141,14 @@ export default function Hero() {
                 </div>
 
                 {/* Interactive Dashboard Mode Switcher */}
-                <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-white p-0.5 dark:border-neutral-800 dark:bg-black">
+                <div className="inline-flex gap-1 rounded-lg border border-[#E2E8F0] bg-white p-0.5 dark:border-[#1E2028] dark:bg-black">
                   <button
                     type="button"
                     onClick={() => setActiveTab('academico')}
-                    className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-all ${
+                    className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition-all duration-200 ${
                       activeTab === 'academico'
-                        ? 'bg-[#F8FAFC] text-[#0F172A] shadow-2xs dark:bg-[#2563EB] dark:text-white'
-                        : 'text-slate-500 hover:text-[#0F172A] dark:text-neutral-400 dark:hover:text-white'
+                        ? 'border-transparent bg-[#F8FAFC] text-[#0F172A] shadow-2xs dark:border-[#38bdf8]/45 dark:bg-[#12141C] dark:text-white'
+                        : 'border-transparent text-slate-500 hover:text-[#0F172A] dark:text-neutral-300 dark:hover:-translate-y-0.5 dark:hover:border-[#38bdf8]/40 dark:hover:bg-[#0ea5e9]/[0.08] dark:hover:text-white'
                     }`}
                   >
                     Institucional
@@ -155,10 +156,10 @@ export default function Hero() {
                   <button
                     type="button"
                     onClick={() => setActiveTab('territorial')}
-                    className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-all ${
+                    className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition-all duration-200 ${
                       activeTab === 'territorial'
-                        ? 'bg-[#F8FAFC] text-[#0F172A] shadow-2xs dark:bg-[#2563EB] dark:text-white'
-                        : 'text-slate-500 hover:text-[#0F172A] dark:text-neutral-400 dark:hover:text-white'
+                        ? 'border-transparent bg-[#F8FAFC] text-[#0F172A] shadow-2xs dark:border-[#38bdf8]/45 dark:bg-[#12141C] dark:text-white'
+                        : 'border-transparent text-slate-500 hover:text-[#0F172A] dark:text-neutral-300 dark:hover:-translate-y-0.5 dark:hover:border-[#38bdf8]/40 dark:hover:bg-[#0ea5e9]/[0.08] dark:hover:text-white'
                     }`}
                   >
                     Sector Público
@@ -168,33 +169,33 @@ export default function Hero() {
 
               {/* KPI Grid */}
               <div className="mb-4 grid grid-cols-2 gap-3.5">
-                <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 dark:border-neutral-800 dark:bg-black">
+                <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 dark:border-[#1E2028] dark:bg-black">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-medium text-slate-500 dark:text-neutral-400">
                       {current.kpi1.title}
                     </span>
-                    <Users className="h-4 w-4 text-[#2563EB] dark:text-[#06B6D4]" />
+                    <Users className="h-4 w-4 text-[#2563EB] dark:text-white" />
                   </div>
                   <p className="mt-1.5 text-lg sm:text-xl font-extrabold text-[#0F172A] dark:text-white">
                     {current.kpi1.value}
                   </p>
-                  <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                  <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-[#E4E4E7]">
                     <TrendingUp className="h-3 w-3" />
                     {current.kpi1.delta}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 dark:border-neutral-800 dark:bg-black">
+                <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 dark:border-[#1E2028] dark:bg-black">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-medium text-slate-500 dark:text-neutral-400">
                       {current.kpi2.title}
                     </span>
-                    <GraduationCap className="h-4 w-4 text-[#06B6D4]" />
+                    <GraduationCap className="h-4 w-4 text-[#06B6D4] dark:text-white" />
                   </div>
                   <p className="mt-1.5 text-lg sm:text-xl font-extrabold text-[#0F172A] dark:text-white">
                     {current.kpi2.value}
                   </p>
-                  <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[#2563EB] dark:text-[#06B6D4]">
+                  <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[#2563EB] dark:text-[#E4E4E7]">
                     <CheckCircle2 className="h-3 w-3" />
                     {current.kpi2.delta}
                   </p>
@@ -202,12 +203,12 @@ export default function Hero() {
               </div>
 
               {/* Bar Chart Visualization */}
-              <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 dark:border-neutral-800 dark:bg-black">
+              <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 dark:border-[#1E2028] dark:bg-black">
                 <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#0F172A] dark:text-neutral-200">
+                  <span className="text-xs font-semibold text-[#0F172A] dark:text-white">
                     {current.chartTitle}
                   </span>
-                  <span className="shrink-0 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className="shrink-0 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:bg-[#12141C] dark:text-white">
                     {current.chartBadge}
                   </span>
                 </div>
@@ -233,9 +234,9 @@ export default function Hero() {
               </div>
 
               {/* Bottom Status Strip */}
-              <div className="mt-3.5 flex items-center gap-2.5 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 dark:border-neutral-800 dark:bg-black">
-                <Layers className="h-4 w-4 shrink-0 text-[#2563EB] dark:text-[#06B6D4]" />
-                <span className="text-xs font-semibold text-[#0F172A] dark:text-neutral-200">
+              <div className="mt-3.5 flex items-center gap-2.5 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 dark:border-[#1E2028] dark:bg-black">
+                <Layers className="h-4 w-4 shrink-0 text-[#2563EB] dark:text-white" />
+                <span className="text-xs font-semibold text-[#0F172A] dark:text-white">
                   {current.statusTitle}
                 </span>
               </div>

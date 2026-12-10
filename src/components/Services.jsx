@@ -10,7 +10,7 @@ export default function Services({ onSelectService }) {
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center mb-4">
-          <span className="inline-block rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0F172A] dark:border-neutral-800 dark:bg-black dark:text-[#06B6D4]">
+          <span className="inline-block rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0F172A] dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-[#E4E4E7]">
             Nuestros Servicios
           </span>
           <h2 className="mt-2 text-[clamp(1.5rem,2.4vw,2.05rem)] font-extrabold tracking-tight text-[#0F172A] dark:text-white">

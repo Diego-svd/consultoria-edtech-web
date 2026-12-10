@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, Sun, Moon, LogIn } from 'lucide-react';
 import { getLoginUrlWithTheme, siteConfig } from '../config/siteConfig';
+import BrandLogo from './BrandLogo';
 
 const NAV_LINKS = [
   { label: 'Inicio', href: '#inicio' },
@@ -13,8 +14,6 @@ const NAV_LINKS = [
 
 export default function Navbar({ theme, toggleTheme, isPastIntro }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const logoSrc = theme === 'dark' ? '/images/logo-oscuro.jpg' : '/images/logo-claro.jpg';
 
   const handleLoginRedirect = () => {
     window.location.href = getLoginUrlWithTheme(theme);
@@ -33,28 +32,27 @@ export default function Navbar({ theme, toggleTheme, isPastIntro }) {
           {/* Unified Centered Capsule Navbar */}
           <nav
             aria-label="Navegación principal"
-            className="pointer-events-auto flex items-center gap-2 sm:gap-3 rounded-full border border-[#E2E8F0] bg-white/95 px-3 py-1.5 shadow-lg shadow-slate-900/5 backdrop-blur-md dark:border-neutral-800 dark:bg-[#0A0A0A]/95 dark:shadow-black/60"
+            className="pointer-events-auto flex items-center gap-2 sm:gap-3 rounded-full border border-[#E2E8F0] bg-white/95 px-3 py-1.5 shadow-lg shadow-slate-900/5 backdrop-blur-md dark:border-[#1E2028] dark:bg-[#0A0A0A]/95 dark:shadow-black/60"
           >
             {/* 1. Logo acoplado (viaja suavemente desde Pantalla 0 con layoutId) */}
             <a
               href="#portada"
-              aria-label="Volver a la portada"
+              aria-label={`Volver a la portada de ${siteConfig.brandName}`}
               className="flex shrink-0 items-center justify-center rounded-full focus:outline-none"
             >
-              <motion.img
+              <BrandLogo
+                theme={theme}
+                size="compact"
                 layoutId="brand-logo"
-                src={logoSrc}
-                alt={siteConfig.brandName}
                 transition={{ type: 'spring', stiffness: 170, damping: 24, mass: 0.85 }}
-                className="h-9 w-9 object-contain mix-blend-multiply dark:mix-blend-screen"
               />
             </a>
 
-            {/* 2. Botón "Iniciar sesión" — redirección directa en la misma pestaña */}
+            {/* 2. Botón "Iniciar sesión" — minimalista en oscuro, sin relleno azul rey */}
             <button
               type="button"
               onClick={handleLoginRedirect}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] transition-all hover:border-slate-300 hover:bg-slate-100 dark:border-transparent dark:bg-[#2563EB] dark:text-white dark:hover:bg-blue-700"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] transition-all duration-200 hover:border-slate-300 hover:bg-slate-100 dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-white dark:hover:-translate-y-0.5 dark:hover:border-[#38bdf8]/40 dark:hover:bg-[#0ea5e9]/[0.08] dark:hover:text-white"
             >
               <LogIn className="h-3.5 w-3.5" />
               <span>Iniciar sesión</span>
@@ -63,16 +61,16 @@ export default function Navbar({ theme, toggleTheme, isPastIntro }) {
             {/* Divider */}
             <span
               aria-hidden="true"
-              className="hidden md:block h-4 w-px bg-[#E2E8F0] dark:bg-neutral-800"
+              className="hidden md:block h-4 w-px bg-[#E2E8F0] dark:bg-[#1E2028]"
             />
 
             {/* 3. Enlaces: Inicio | Servicios | Metodología | Nosotros | Contacto */}
-            <div className="hidden md:flex items-center gap-1 lg:gap-2">
+            <div className="hidden md:flex items-center gap-1 lg:gap-1.5">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="rounded-full px-3 py-1.5 text-xs lg:text-sm font-medium text-slate-700 transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-white"
+                  className="rounded-full border border-transparent px-3 py-1.5 text-xs lg:text-sm font-medium text-slate-700 transition-all duration-200 hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-white dark:hover:-translate-y-0.5 dark:hover:border-[#38bdf8]/40 dark:hover:bg-[#0ea5e9]/[0.08] dark:hover:text-white"
                 >
                   {link.label}
                 </a>
@@ -82,7 +80,7 @@ export default function Navbar({ theme, toggleTheme, isPastIntro }) {
             {/* Divider */}
             <span
               aria-hidden="true"
-              className="hidden md:block h-4 w-px bg-[#E2E8F0] dark:bg-neutral-800"
+              className="hidden md:block h-4 w-px bg-[#E2E8F0] dark:bg-[#1E2028]"
             />
 
             {/* 4. Interruptor Claro / Oscuro */}
@@ -91,7 +89,7 @@ export default function Navbar({ theme, toggleTheme, isPastIntro }) {
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
               title={theme === 'dark' ? 'Modo Claro' : 'Modo Oscuro'}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition-all hover:bg-slate-100 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition-all duration-200 hover:bg-slate-100 dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-white dark:hover:-translate-y-0.5 dark:hover:border-[#38bdf8]/40 dark:hover:bg-[#0ea5e9]/[0.08]"
             >
               {theme === 'dark' ? (
                 <>
@@ -112,7 +110,7 @@ export default function Navbar({ theme, toggleTheme, isPastIntro }) {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
               aria-expanded={mobileOpen}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 md:hidden"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-white md:hidden"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -120,14 +118,14 @@ export default function Navbar({ theme, toggleTheme, isPastIntro }) {
 
           {/* Mobile Dropdown Drawer */}
           {mobileOpen && (
-            <div className="pointer-events-auto mt-2 w-full max-w-xs rounded-2xl border border-[#E2E8F0] bg-white/95 p-3 shadow-xl backdrop-blur-md dark:border-neutral-800 dark:bg-[#0A0A0A]/95 md:hidden">
+            <div className="pointer-events-auto mt-2 w-full max-w-xs rounded-2xl border border-[#E2E8F0] bg-white/95 p-3 shadow-xl backdrop-blur-md dark:border-[#1E2028] dark:bg-[#0A0A0A]/95 md:hidden">
               <div className="flex flex-col gap-1">
                 {NAV_LINKS.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-neutral-200 dark:hover:bg-neutral-900 dark:hover:text-white"
+                    className="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-white dark:hover:bg-[#0ea5e9]/[0.08]"
                   >
                     {link.label}
                   </a>

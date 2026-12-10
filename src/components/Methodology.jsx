@@ -40,7 +40,7 @@ export default function Methodology() {
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center mb-10">
-          <span className="inline-block rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0F172A] dark:border-[#1E293B] dark:bg-[#0A0A0A] dark:text-[#06B6D4]">
+          <span className="inline-block rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0F172A] dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-[#E4E4E7]">
             Metodología
           </span>
           <h2 className="mt-2.5 text-[clamp(1.55rem,2.6vw,2.2rem)] font-extrabold tracking-tight text-[#0F172A] dark:text-white">

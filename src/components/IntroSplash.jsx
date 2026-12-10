@@ -1,28 +1,27 @@
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import BrandLogo from './BrandLogo';
 
 export default function IntroSplash({ theme, isPastIntro }) {
-  const logoSrc = theme === 'dark' ? '/images/logo-oscuro.jpg' : '/images/logo-claro.jpg';
-
   return (
     <section
       id="portada"
       aria-label={`Portada ${siteConfig.brandName}`}
       className="snap-section relative flex h-screen w-full flex-col items-center justify-center bg-white dark:bg-black"
     >
-      {/* Protagonist Logo — w-64 md:w-80 for strong presence on mobile & desktop */}
+      {/* Protagonist Monochromatic Logo */}
       <div className="flex flex-1 items-center justify-center px-6">
         {!isPastIntro ? (
-          <motion.img
+          <BrandLogo
+            theme={theme}
+            size="full"
             layoutId="brand-logo"
-            src={logoSrc}
-            alt={siteConfig.brandName}
             transition={{ type: 'spring', stiffness: 170, damping: 24, mass: 0.85 }}
-            className="w-64 md:w-80 h-auto object-contain mix-blend-multiply dark:mix-blend-screen"
+            className="w-64 md:w-80"
           />
         ) : (
-          <div className="w-64 md:w-80 aspect-square" aria-hidden="true" />
+          <div className="w-64 md:w-80 h-44" aria-hidden="true" />
         )}
       </div>
 

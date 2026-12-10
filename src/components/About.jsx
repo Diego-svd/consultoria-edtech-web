@@ -31,7 +31,7 @@ export default function About() {
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left: Narrative & 3 Strategic Pillars */}
           <div className="lg:col-span-7 space-y-4">
-            <span className="inline-block rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0F172A] dark:border-neutral-800 dark:bg-black dark:text-[#06B6D4]">
+            <span className="inline-block rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0F172A] dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-[#E4E4E7]">
               Enfoque Institucional
             </span>
 
@@ -74,8 +74,8 @@ export default function About() {
           <div className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 text-[#0F172A] shadow-sm dark:border-neutral-800 dark:bg-black dark:text-white">
               <div className="relative space-y-4">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 text-xs font-semibold text-[#0F172A] dark:border-neutral-800 dark:bg-[#0A0A0A] dark:text-[#06B6D4]">
-                  <Award className="h-4 w-4 text-[#2563EB] dark:text-[#06B6D4]" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 text-xs font-semibold text-[#0F172A] dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-[#E4E4E7]">
+                  <Award className="h-4 w-4 text-[#2563EB] dark:text-white" />
                   <span>Estándares Técnicos</span>
                 </div>
 

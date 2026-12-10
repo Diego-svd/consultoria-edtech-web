@@ -116,7 +116,7 @@ export default function ServiceDetailModal({ service, onClose, onRequestQuote })
           <button
             type="button"
             onClick={() => onRequestQuote(service)}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#0F172A] shadow-xs transition-all hover:border-slate-300 hover:bg-slate-100 dark:border-transparent dark:bg-[#2563EB] dark:text-white dark:hover:bg-blue-700"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#0F172A] shadow-xs transition-all duration-200 hover:border-slate-300 hover:bg-slate-100 dark:border-[#1E2028] dark:bg-[#0D0E12] dark:text-white dark:hover:-translate-y-0.5 dark:hover:border-[#38bdf8]/40 dark:hover:bg-[#0ea5e9]/[0.08] dark:hover:text-white"
           >
             <span>Solicitar cotización de este servicio</span>
             <ArrowRight className="h-4 w-4" />
